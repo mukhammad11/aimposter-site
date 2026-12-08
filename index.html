@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F9F9F6">
+  <meta name="description" content="AImposter — изучайте признаки ИИ-подобного текста, проверяйте тексты и тренируйте внимательность.">
+  <title>AImposter — отличай стиль, а не угадывай</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">A</span><span>AImposter</span></a>
+    <nav id="nav"><a href="#detector">Детектор</a><a href="#trainer">Тренажёр</a><a href="#test">Тест</a><a href="#download">Android</a></nav>
+    <a class="nav-cta" href="#detector">Начать проверку <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> ИНСТРУМЕНТ ДЛЯ КРИТИЧЕСКОГО ЧТЕНИЯ</div>
+        <h1>Понимай,<br>как написан <span>текст.</span></h1>
+        <p class="hero-lead">AImposter помогает замечать языковые особенности, тренироваться отличать стили письма и внимательнее относиться к информации.</p>
+        <div class="hero-actions"><a class="btn primary" href="#detector">Проверить текст <span>→</span></a><a class="btn ghost" href="#trainer">Попробовать тренажёр</a></div>
+        <div class="hero-note"><span class="mini-icon">✳</span> Не определяем автора наверняка — объясняем наблюдаемые признаки.</div>
+      </div>
+      <div class="hero-art" aria-label="Декоративная иллюстрация анализа текста">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="core"><span class="core-a">A</span><span class="core-caption">STYLE<br>ANALYSIS</span></div>
+        <div class="float-card card-top"><span class="tiny-label">TEXT PATTERN</span><strong>9 <small>признаков</small></strong><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="float-card card-bottom"><span class="status-dot"></span><span>Анализ без ML-модели</span><b>OFFLINE LOGIC</b></div>
+        <div class="spark spark-a">✳</div><div class="spark spark-b">＋</div>
+      </div>
+    </section>
+
+    <section class="feature-strip"><div><b>01</b><span>Понятный анализ</span></div><div><b>02</b><span>Практика на примерах</span></div><div><b>03</b><span>Результат и разбор</span></div><div><b>04</b><span>Android-приложение</span></div></section>
+
+    <section class="section tool-section" id="detector">
+      <div class="section-heading"><div><div class="eyebrow">01 / ДЕТЕКТОР</div><h2>Посмотрим на <span>языковые признаки.</span></h2></div><p>Вставь текст — алгоритм оценит девять характеристик и объяснит, что именно заметил.</p></div>
+      <div class="detector-layout">
+        <div class="panel input-panel"><div class="panel-head"><div><span class="panel-kicker">ТЕКСТ ДЛЯ АНАЛИЗА</span><h3>Вставь фрагмент</h3></div><span class="counter" id="wordCount">0 слов</span></div>
+          <textarea id="textInput" placeholder="Вставь сюда текст для проверки…" spellcheck="false"></textarea>
+          <div class="url-import">
+            <label for="urlInput">Или загрузи текст со страницы по ссылке</label>
+            <div class="url-row"><input id="urlInput" type="url" inputmode="url" placeholder="https://example.com/article"><button class="btn secondary" id="loadUrlBtn" type="button">Загрузить текст</button></div>
+            <p id="urlStatus" class="url-status" aria-live="polite">Поддерживаются общедоступные страницы. Некоторые сайты блокируют автоматическое чтение.</p>
+          </div>
+          <div class="input-foot"><span>Для более содержательной оценки желательно от 80 слов и 4 предложений.</span><button class="text-button" id="exampleBtn">Вставить пример ↗</button></div>
+          <button class="btn primary full" id="analyzeBtn">Проанализировать текст <span>→</span></button>
+        </div>
+        <div class="panel result-panel" id="resultPanel"><div class="empty-state" id="emptyState"><div class="empty-symbol">⌁</div><h3>Здесь появится результат</h3><p>Добавь текст и запусти анализ. Мы покажем общий индекс и каждый обнаруженный признак отдельно.</p><div class="empty-line"></div><span>ВАЖНО: ИНДЕКС ≠ ВЕРОЯТНОСТЬ АВТОРСТВА</span></div>
+          <div id="analysisResult" hidden><div class="result-top"><span class="panel-kicker">РЕЗУЛЬТАТ АНАЛИЗА</span><span class="result-chip" id="reliability">—</span></div><div class="score-wrap"><div class="score-ring" id="scoreRing"><div><strong id="scoreValue">0</strong><small>индекс признаков</small></div></div><div class="score-copy"><h3 id="verdict">—</h3><p id="caveat">—</p></div></div><div class="signals-title"><b>Что повлияло на оценку</b><span>9 признаков</span></div><div id="signals" class="signals-list"></div></div>
+        </div>
+      </div>
+      <p class="disclaimer">AImposter не устанавливает, кто написал текст. Человек может использовать шаблонные обороты, а ИИ — писать естественно. Результат — учебный индекс выбранных стилистических признаков, а не доказательство и не вероятность.</p>
+    </section>
+
+    <section class="section learning-section" id="trainer">
+      <div class="section-heading"><div><div class="eyebrow">02 / ТРЕНАЖЁР</div><h2>Учись замечать <span>детали.</span></h2></div><p>50 учебных примеров разных жанров. Выбери, какой стиль кажется тебе более ИИ-подобным, и сразу получи объяснение.</p></div>
+      <div class="learning-grid"><div class="panel trainer-panel"><div class="trainer-top"><span class="panel-kicker">ПРАКТИКА</span><span class="progress-label" id="trainerProgress">0 / 50</span></div><div class="progress-track"><i id="trainerProgressBar"></i></div><div class="sample-meta"><span id="trainerFeature">НАБЛЮДЕНИЕ</span><span id="trainerCounter">ПРИМЕР 01</span></div><blockquote id="trainerText">Загрузка примера…</blockquote><div class="answer-buttons"><button class="answer-btn human" id="humanBtn"><span>↗</span><b>Человеко-подобный</b></button><button class="answer-btn ai" id="aiBtn"><span>✳</span><b>ИИ-подобный</b></button></div><div class="feedback" id="trainerFeedback" hidden></div><div class="trainer-controls"><button class="text-button" id="restartTrainer">Начать заново ↻</button><button class="btn primary" id="nextTrainer" disabled>Следующий пример →</button></div></div>
+        <div class="learning-aside"><div class="aside-number">50</div><h3>примеров<br>для практики</h3><p>Примеры разделены на два условных типа письма. Это учебная классификация стиля, а не подтверждение реального происхождения текста.</p><div class="aside-stat"><span class="stat-dot purple"></span> 25 ИИ-подобных примеров</div><div class="aside-stat"><span class="stat-dot green"></span> 25 человеко-подобных примеров</div></div></div>
+    </section>
+
+    <section class="section test-section" id="test">
+      <div class="section-heading"><div><div class="eyebrow">03 / ПРОВЕРОЧНЫЙ ТЕСТ</div><h2>Проверь, чему <span>научился.</span></h2></div><p>20 случайных примеров из общего набора. В конце — итоговый результат и подробный разбор ответов.</p></div>
+      <div class="test-card panel" id="testStart"><div class="test-icon">◎</div><div><span class="panel-kicker">КОРОТКИЙ ТЕСТ</span><h3>20 вопросов · без повторов</h3><p>Определи стиль каждого фрагмента. Можно проходить тест несколько раз — подборка будет меняться.</p></div><button class="btn primary" id="startTest">Начать тест <span>→</span></button></div>
+      <div class="panel test-question" id="testQuestion" hidden><div class="test-top"><span class="panel-kicker" id="testNumber">ВОПРОС 1 / 20</span><span class="counter" id="testProgressText">0 отвечено</span></div><div class="progress-track"><i id="testProgressBar"></i></div><blockquote id="testText"></blockquote><div class="answer-buttons"><button class="answer-btn human" id="testHuman"><span>↗</span><b>Человеко-подобный</b></button><button class="answer-btn ai" id="testAi"><span>✳</span><b>ИИ-подобный</b></button></div><div class="feedback" id="testFeedback" hidden></div><button class="btn primary next-test" id="nextTest" disabled>Дальше →</button></div>
+      <div class="panel test-results" id="testResults" hidden><div class="test-icon">✦</div><span class="panel-kicker">ТЕСТ ЗАВЕРШЁН</span><h3 id="testScoreTitle">Твой результат</h3><div class="big-score" id="testScore">—</div><p id="testScoreText"></p><div id="testReview" class="review-list"></div><button class="btn primary" id="retakeTest">Пройти ещё раз ↻</button></div>
+    </section>
+
+    <section class="download-section" id="download"><div class="download-inner"><div class="download-art"><div class="phone"><div class="phone-speaker"></div><div class="phone-screen"><div class="phone-logo">A</div><div class="phone-line wide"></div><div class="phone-line"></div><div class="phone-chart"><i></i><i></i><i></i><i></i><i></i></div><div class="phone-line wide"></div><div class="phone-line short"></div></div></div><div class="download-glow"></div></div><div class="download-copy"><div class="eyebrow">04 / ANDROID</div><h2>AImposter<br><span>в твоём смартфоне.</span></h2><p>Установи Android-приложение, чтобы пользоваться детектором и тренажёром в удобном формате.</p><a class="btn light" id="apkDownload" href="downloads/AImposter.apk" download>Скачать для Android <span>↓</span></a><div class="download-meta"><span>ANDROID 7.0+</span><span>·</span><span>APK</span></div><p class="download-hint" id="downloadHint">Файл установки появится здесь после добавления APK-сборки в папку downloads.</p></div></div></section>
+
+    <section class="section about-section"><div class="eyebrow">О ПРОЕКТЕ</div><div class="about-grid"><h2>Не угадывать.<br><span>А анализировать.</span></h2><div><p>AImposter — учебный проект для развития навыка критического чтения. Он показывает, какие особенности текста могут выглядеть шаблонными или, наоборот, более индивидуальными.</p><p>Алгоритмы основаны на наблюдаемых характеристиках текста и не претендуют на безошибочное распознавание ИИ.</p></div></div></section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-mark">A</span><span>AImposter</span></a><span>Учебный проект · 2026</span><a href="#home">Наверх ↑</a></footer>
+  <script src="data.js"></script><script src="app.js"></script>
+</body></html>
